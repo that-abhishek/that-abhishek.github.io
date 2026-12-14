@@ -3,140 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abhishek Shukla · @that_abhishek</title>
-<meta name="description" content="Abhishek Shukla: 13 years building mobile and backend systems, now taking AI systems apart in short reels on @ai.transition, and running hands-on workshops for engineers.">
-<meta property="og:title" content="Abhishek Shukla · how AI actually works">
-<meta property="og:description" content="Reels, an open vault of whiteboards and code, and hands-on workshops on where AI systems break.">
+<title>Abhishek Shukla</title>
+<meta name="description" content="I'm Abhishek Shukla. I've built mobile apps since 2013. Now I'm making Wishful, an app you talk to when you're stuck, and reels about how AI systems break.">
+<meta property="og:title" content="Abhishek Shukla">
+<meta property="og:description" content="I build apps, and I make reels about how AI systems break.">
 <meta property="og:url" content="https://thatabhishek.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thatabhishek.com/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://thatabhishek.com/img/og-home.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0a2a66">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3Ctext x='15.5' y='25.5' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='29' letter-spacing='-1.5' text-anchor='middle' fill='%23FF5252'%3Ea.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
-<script type="text/javascript">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@500;600;800&display=swap">
+<link rel="stylesheet" href="film/page.css?v=5">
+<script>
+  // Microsoft Clarity, on the live site only. ?ref=li / ?ref=ig is kept for the whole visit.
+  if(/(^|\.)thatabhishek\.com$/.test(location.hostname)){
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "z19dguc998");
+    (function(){
+      var ref=null;
+      try{ ref=new URLSearchParams(location.search).get("ref"); if(ref) sessionStorage.setItem("ref",ref); else ref=sessionStorage.getItem("ref"); }catch(e){}
+      clarity("set","ref",ref||"direct");
+      clarity("set","page",location.pathname);
+      document.addEventListener("click",function(e){
+        var el=e.target.closest&&e.target.closest("[data-track]");
+        if(el) clarity("event",el.getAttribute("data-track"));
+      });
+    })();
+  }
 </script>
-<script>
-  // Where the visit came from: ?ref=li (LinkedIn DM) / ?ref=ig (Instagram story). Kept for the whole visit.
-  (function(){
-    var ref=null;
-    try{ ref=new URLSearchParams(location.search).get("ref"); if(ref) sessionStorage.setItem("ref",ref); else ref=sessionStorage.getItem("ref"); }catch(e){}
-    clarity("set","ref",ref||"direct");
-    clarity("set","page",location.pathname);
-    // Clicks on anything marked data-track become Clarity events
-    document.addEventListener("click",function(e){
-      var el=e.target.closest&&e.target.closest("[data-track]");
-      if(el) clarity("event",el.getAttribute("data-track"));
-    });
-  })();
-</script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='live'</script>
 </head>
 <body>
-<div class="wrap">
+<main>
+<section id="fall"><div id="hi"></div><div id="stage">
+<canvas id="sky" role="img" aria-label="Abhishek at the open door of a plane, then falling, then under a parachute"></canvas><div class="shade" data-at="-1,0,.04,.07"></div><div id="white"></div>
+<a class="skip" data-at="-1,0,.025,.055" href="#hi">skip the jump</a>
+<div class="name" data-at="-1,0,.025,.055"><h1>Abhishek<br>Shukla</h1><p>scroll to jump <svg viewBox="0 0 15 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2v21M2 17l5.5 6l5.5 -6"/></svg></p></div>
+<ol class="hits"><li><i>Fear</i><p>It’s loudest at the door.</p></li><li class=r><i>Ready?</i><p>Nobody is.<br>You go anyway.</p></li><li><i>Control</i><p>You have less than you think.</p></li><li class=r><i>Time</i><p>One minute<br>can be long.</p></li><li><i>Trust</i><p>Someone else packed the parachute.</p></li><li class=r><i>Again?</i><p>You’ll say yes before you land.</p></li></ol>
+<p class="line" data-at="0.1136,0.1242,0.1826,0.1965">I learn by<br>jumping in.<span>Not always<br>out of a plane.</span></p>
+<p class="line into" data-at="0.8326,0.8456,0.8889,0.8993"><a href="#apps">Into apps.</a><a href="#ai">Into AI.</a><a href="#wishful">Into Wishful.</a></p>
+</div></section>
+<div class="landed"><section id="about" class="me"><div class="txt"><h2>Hi, I’m Abhishek.</h2><p>I’m a Group Senior SDE in Bangalore. Here’s what I’ve jumped into.</p></div><p class="where">Top of Lion’s Head, Cape Town</p></section></div>
+<section class="jump" id="apps"><div class="head"><h2>Into apps.</h2><p>I wrote my first Android apps in January 2013. I’ve been building apps since.</p></div>
+<ol class="jobs"><li><i>2013</i><div class="print"><svg aria-hidden="true" viewBox="-24 -70 214 220"><g transform="rotate(-6 82 60)"><path fill="none" stroke="#F7F4EC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="M108 34L146 -22"/><circle fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" cx="147" cy="-24" r="5"/><rect fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" x="0" y="32" width="164" height="104" rx="16"/><path d="M108 34L146 -22" fill="none" stroke="#B9BCC4" stroke-width="5" stroke-linecap="round"/><circle cx="147" cy="-24" r="5" fill="#FF5252"/><rect x="0" y="32" width="164" height="104" rx="16" fill="#FF5252"/><g class="no"><circle cx="50" cy="86" r="35" fill="#2A1416"/><g fill="none" stroke="#FF8F8F" stroke-width="3"><circle cx="50" cy="86" r="25"/><circle cx="50" cy="86" r="15"/></g><circle cx="50" cy="86" r="6" fill="#FF8F8F"/><rect x="98" y="50" width="52" height="28" rx="5" fill="#F7F4EC"/><path d="M106 70v-8M114 70v-8M122 70v-8M130 70v-8M142 70v-8" stroke="#131316" stroke-width="2.500"/><path d="M136 54v20" stroke="#FF5252" stroke-width="3.500"/><circle cx="109" cy="106" r="11" fill="#2A1416"/><circle cx="139" cy="106" r="11" fill="#2A1416"/><path d="M109 106v-8M139 106l6 -5" stroke="#FF8F8F" stroke-width="3" stroke-linecap="round"/></g></g></svg><p><b>My first Android apps</b>One was an internet radio.</p></div></li><li><i>2015</i><div class="print"><svg aria-hidden="true" viewBox="-24 -70 214 220"><g transform="rotate(6 82 60)"><rect fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" x="38" y="-14" width="88" height="160" rx="17"/><rect x="38" y="-14" width="88" height="160" rx="17" fill="#131316"/><g class="no"><rect x="45" y="-4" width="74" height="140" rx="9" fill="#DCEBFF"/><path d="M82 84q-30 -20 -30 -40q0 -15 15 -15q10 0 15 10q5 -10 15 -10q15 0 15 15q0 20 -30 40z" fill="#FF5252"/><path d="M50 108h16l7 -13l10 25l8 -12h23" fill="none" stroke="#131316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg><p><b>Practo</b>Healthcare. I led an Android team of 8.</p></div></li><li><i>2018</i><div class="print"><svg aria-hidden="true" viewBox="-24 -70 214 220"><g transform="rotate(-5 82 60)"><path fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M42 10V-40l8 -6l8 6l8 -6l8 6l8 -6l8 6l8 -6l8 6l8 -6l8 6V10z"/><path fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M30 4h104q10 0 11 10l8 118q0 14 -14 14H25q-14 0 -14 -14L19 14q1 -10 11 -10z"/><path d="M42 10V-40l8 -6l8 6l8 -6l8 6l8 -6l8 6l8 -6l8 6l8 -6l8 6V10z" fill="#fff"/><path d="M30 4h104q10 0 11 10l8 118q0 14 -14 14H25q-14 0 -14 -14L19 14q1 -10 11 -10z" fill="#3A3F4B"/><g class="no"><path d="M56 -28h30M56 -16h52M56 -4h52" stroke="#8A8F99" stroke-width="4" stroke-linecap="round"/><path d="M98 -28h10" stroke="#131316" stroke-width="4" stroke-linecap="round"/><rect x="36" y="18" width="92" height="38" rx="5" fill="#BFE3FF"/><path d="M62 37l12 10l22 -19" fill="none" stroke="#131316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="42" y="68" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="72" y="68" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="102" y="68" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="40" y="90" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="70" y="90" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="100" y="90" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="38" y="112" width="23" height="14" rx="4" fill="#FF5252"/><rect x="68" y="112" width="23" height="14" rx="4" fill="#E9E5DA"/><rect x="98" y="112" width="23" height="14" rx="4" fill="#E9E5DA"/></g></g></svg><p><b>Poynt</b>Card machines, right down to the receipt.</p></div></li><li><i>2020</i><div class="print"><svg aria-hidden="true" viewBox="-24 -70 214 220"><g transform="rotate(3 82 60)"><path fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M34 92q-34 0 -34 -30t33 -29q6 -37 48 -37q34 0 42 29q41 -3 41 33q0 34 -34 34z"/><path fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M34 112q-9 15 0 20q10 -5 0 -20zM82 118q-11 18 0 25q12 -7 0 -25zM128 112q-9 15 0 20q10 -5 0 -20z"/><path d="M34 92q-34 0 -34 -30t33 -29q6 -37 48 -37q34 0 42 29q41 -3 41 33q0 34 -34 34z" fill="#DDE3EC"/><path d="M34 112q-9 15 0 20q10 -5 0 -20zM82 118q-11 18 0 25q12 -7 0 -25zM128 112q-9 15 0 20q10 -5 0 -20z" fill="#2E8BFF"/><g class="no"><path d="M28 78q-14 -2 -14 -16M66 12q-16 4 -20 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g></svg><p><b>InMobi</b>A weather forecast, used by 10 million people.</p></div></li><li><i>2021</i><div class="print"><svg aria-hidden="true" viewBox="-24 -70 214 220"><g transform="rotate(-12 62 62)"><rect fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linejoin="round" x="14" y="-22" width="92" height="164" rx="17"/></g><path fill="none" stroke="#F7F4EC" stroke-width="18" stroke-linecap="round" d="M122 -2q15 18 10 42M142 -20q25 30 17 70"/><g transform="rotate(-12 62 62)"><rect x="14" y="-22" width="92" height="164" rx="17" fill="#131316"/></g><path fill="none" stroke="#FF5252" stroke-width="9" stroke-linecap="round" d="M122 -2q15 18 10 42M142 -20q25 30 17 70"/><g class="no" transform="rotate(-12 62 62)"><rect x="21" y="-12" width="78" height="144" rx="9" fill="#DCEBFF"/><circle cx="60" cy="38" r="28" fill="#FF5252"/><path d="M47 39l9 10l18 -20" fill="none" stroke="#F7F4EC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 84h42M47 97h26" fill="none" stroke="#131316" stroke-width="5" stroke-linecap="round"/><rect x="31" y="111" width="58" height="13" rx="6.500" fill="#131316"/></g></svg><p><b>Zeta</b>A payments SDK, used by 1 million people.</p></div></li><li><i>2024</i><div class="print"><svg aria-hidden="true" viewBox="-24 -70 214 220"><g transform="rotate(-4 82 60)"><path fill="none" stroke="#F7F4EC" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M82 -40L10 34M82 -40L154 34M82 -40V-66"/><circle fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" cx="82" cy="-42" r="7"/><rect fill="#F7F4EC" stroke="#F7F4EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" x="-18" y="32" width="200" height="96" rx="3"/><path d="M82 -40L10 34M82 -40L154 34M82 -40V-66" fill="none" stroke="#8A8F99" stroke-width="4"/><circle cx="82" cy="-42" r="7" fill="#8A8F99"/><rect x="-18" y="32" width="200" height="96" rx="3" fill="#1C4FA8"/><g class="no"><path d="M-4 44v72M10 44v72M24 44v72M38 44v72M52 44v72M66 44v72M80 44v72M94 44v72M108 44v72" stroke="#123B85" stroke-width="5"/><path d="M122 34v92M151 34v92" stroke="#123B85" stroke-width="4"/><path d="M136 46v68M166 46v68" stroke="#DDE3EC" stroke-width="3.500"/><path d="M131 84h10M161 84h10" stroke="#DDE3EC" stroke-width="5"/></g></g></svg><p><b>DP World</b>Global logistics.</p></div></li></ol></section>
 
-  <header class="frame">
-    <div class="frame-top">
-      <a class="handle" href="./">@that_abhishek</a>
-      <nav aria-label="Site"><ul>
-        <li><a href="#reels">Reels</a></li>
-        <li><a href="#vault">Vault</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="workshop/">Workshop</a></li>
-      </ul></nav>
-    </div>
-    <div class="hero-solo">
-      <div class="hero-text">
-        <div class="track">Abhishek Shukla</div>
-        <h1>How AI actually<br><span class="red">works.</span></h1>
-        <svg class="underline" viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 100 4, 210 11, 300 6 S 400 5, 417 7" fill="none" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/></svg>
-        <p class="lede">13 years building mobile and backend systems. Now I take AI systems apart, one failure at a time, in 2-minute reels.</p>
-        <div class="ctas">
-          <a data-track="home_watch_instagram" class="btn primary" href="https://www.instagram.com/ai.transition/" rel="noopener">Watch on Instagram</a>
-          <a data-track="home_open_vault" class="btn" href="#vault">Open the vault</a>
-        </div>
-      </div>
-    </div>
-    <div class="frame-foot">
-      <span class="nohype">No hype. No tool lists.</span>
-      <span class="how">@ai.transition</span>
-    </div>
-  </header>
+<section class="jump" id="ai"><div class="head"><h2>Into AI.</h2><p>I run the experiment, draw what broke, and make a reel about it.</p><p class="links"><a data-track="home_watch_instagram" href="https://www.instagram.com/ai.transition/" rel="noopener">@ai.transition</a><a data-track="home_vault_github" href="https://github.com/that-abhishek/ai-architecture-vault" rel="noopener">The whiteboards</a></p></div>
+<ul class="wall"><li class=big><a data-track="home_reel_click" href="https://www.instagram.com/reel/DfSmWo5RbVO/" rel="noopener"><img src="img/reel-23.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: Add AI. Remove features."></a></li><li><a data-track="home_reel_click" href="https://www.instagram.com/reel/DfKWzpUxFrs/" rel="noopener"><img src="img/reel-22.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: Faster code. Same ship date."></a></li><li><a data-track="home_reel_click" href="https://www.instagram.com/reel/Dg5EkfARjQL/" rel="noopener"><img src="img/reel-29.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: The closer one was slower"></a></li><li class=big><a data-track="home_reel_click" href="https://www.instagram.com/reel/Df74QnQxzKq/" rel="noopener"><img src="img/reel-26.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: One complaint. Two hooks."></a></li><li><a data-track="home_reel_click" href="https://www.instagram.com/reel/DePXqI0T1Dx/" rel="noopener"><img src="img/reel-18.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: Thinking off. Flight missed."></a></li><li><a data-track="home_reel_click" href="https://www.instagram.com/reel/DfXzwNzxN3x/" rel="noopener"><img src="img/reel-24.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: 5 rounds later. She's gone."></a></li><li class=big><a data-track="home_reel_click" href="https://www.instagram.com/reel/DfkrnHbRJaU/" rel="noopener"><img src="img/reel-25.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: Launched worse. Now better."></a></li><li><a data-track="home_reel_click" href="https://www.instagram.com/reel/Dd9E6QoR3V6/" rel="noopener"><img src="img/reel-16.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: Paid twice. Key and all."></a></li><li><a data-track="home_reel_click" href="https://www.instagram.com/reel/DfHJFpgxZ74/" rel="noopener"><img src="img/reel-21.jpg" width="576" height="1024" loading="lazy" alt="Watch the reel: Deleted. Still in the prompt."></a></li></ul></section>
 
-  <a data-track="home_workshop_box" class="cta-box" href="workshop/">
-    <div class="cta-row">
-      <div>
-        <span class="label">next workshop · Sat 14 Nov</span>
-        <h3>Where AI systems break</h3>
-        <p>Five hands-on labs for engineers building with LLMs. Online or Bangalore, from ₹3,000.</p>
-      </div>
-      <span class="btn yellow">See the workshop →</span>
-    </div>
-  </a>
+<section class="jump" id="wishful"><div class="head"><h2>Into Wishful.</h2></div>
+<div class="wish"><p>An app I’m building. You talk to it when you’re stuck, and it helps you take one small step.</p><a class="btn" data-track="home_wishful" href="https://wishfulai.app/"><svg viewBox="-29 -29 58 58" aria-hidden="true"><path d="M0.0 -27.0L5.7 -13.9L19.1 -19.1L13.9 -5.7L27.0 -0.0L13.9 5.7L19.1 19.1L5.7 13.9L0.0 27.0L-5.7 13.9L-19.1 19.1L-13.9 5.7L-27.0 0.0L-13.9 -5.7L-19.1 -19.1L-5.7 -13.9Z" fill="#fff" stroke="#131316" stroke-width="4" stroke-linejoin="round"/></svg>See Wishful</a><p class="small">Beta, 18+</p></div></section>
 
-  <section id="reels">
-    <div class="section-head">
-      <div class="label">latest reels</div>
-      <h2>One failure. <span class="red">Two minutes.</span></h2>
-      <p class="body">Each reel takes one way an AI system breaks in production, like a refund paid twice or a chatbot that takes 14 seconds, and draws the mechanism until the fix is obvious.</p>
-    </div>
-    <div class="reels">
-      <a data-track="home_reel_click" class="reel" href="https://www.instagram.com/ai.transition/" rel="noopener"><img src="img/cover-22.jpg" alt="Reel cover: Faster code. Same ship date." width="432" height="768" loading="lazy">Part 22</a>
-      <a data-track="home_reel_click" class="reel" href="https://www.instagram.com/ai.transition/" rel="noopener"><img src="img/cover-21.jpg" alt="Reel cover: Deleted. Still in the prompt." width="432" height="768" loading="lazy">Part 21</a>
-      <a data-track="home_reel_click" class="reel" href="https://www.instagram.com/ai.transition/" rel="noopener"><img src="img/cover-20.jpg" alt="Reel cover: Half the prompt. Same wait." width="432" height="768" loading="lazy">Part 20</a>
-      <a data-track="home_reel_click" class="reel" href="https://www.instagram.com/ai.transition/" rel="noopener"><img src="img/cover-19.jpg" alt="Reel cover: Filter on. Answers gone." width="432" height="768" loading="lazy">Part 19</a>
-      <a data-track="home_reel_click" class="reel" href="https://www.instagram.com/reel/DePXqI0T1Dx/" rel="noopener"><img src="img/cover-18.jpg" alt="Reel cover: Thinking off. Flight missed." width="432" height="768" loading="lazy">Part 18</a>
-    </div>
-  </section>
-
-  <section id="vault">
-    <div class="section-head">
-      <div class="label">open vault</div>
-      <h2>Every reel. <span class="red">All open.</span></h2>
-      <p class="body">Each reel has a folder in a public GitHub repo: the whiteboard, the rules that fix the problem, and code you can run.</p>
-    </div>
-    <div class="parts">
-      <a data-track="home_part_click" class="part" href="https://github.com/that-abhishek/ai-architecture-vault/tree/main/parts/22-faster-code-same-ship-date" rel="noopener"><span class="num">22</span><div><b>Faster code. Same ship date.</b><span>How would you redesign an engineering team for AI, instead of adding AI to it?</span></div></a>
-      <a data-track="home_part_click" class="part" href="https://github.com/that-abhishek/ai-architecture-vault/tree/main/parts/21-deleted-still-in-the-prompt" rel="noopener"><span class="num">21</span><div><b>Deleted. Still in the prompt.</b><span>How would you make a support bot forget a phone number?</span></div></a>
-      <a data-track="home_part_click" class="part" href="https://github.com/that-abhishek/ai-architecture-vault/tree/main/parts/20-half-the-prompt-same-wait" rel="noopener"><span class="num">20</span><div><b>Half the prompt. Same wait.</b><span>How would you take an AI chatbot from 14 seconds to 1?</span></div></a>
-      <a data-track="home_part_click" class="part" href="https://github.com/that-abhishek/ai-architecture-vault/tree/main/parts/19-filter-on-answers-gone" rel="noopener"><span class="num">19</span><div><b>Filter on. Answers gone.</b><span>How do you build an AI search agent that respects user roles and still finds the right document?</span></div></a>
-      <a data-track="home_part_click" class="part" href="https://www.instagram.com/reel/DePXqI0T1Dx/" rel="noopener"><span class="num">18</span><div><b>Thinking off. Flight missed.</b><span>How do you make an agent smarter without training a new model?</span></div></a>
-      <a data-track="home_part_click" class="part" href="https://www.instagram.com/reel/DeEbehLRSeM/" rel="noopener"><span class="num">17</span><div><b>Saved tokens. Wrong city.</b><span>Should an agent remember with a running summary or a memory graph?</span></div></a>
-    </div>
-    <div class="ctas"><a data-track="home_vault_github" class="btn" href="https://github.com/that-abhishek/ai-architecture-vault" rel="noopener">All 22 parts in the vault →</a></div>
-  </section>
-
-  <section id="about">
-    <div class="about-grid">
-      <div>
-        <div class="label">about</div>
-        <h2>Abhishek <span class="red">Shukla.</span></h2>
-        <p class="body">I started building mobile apps in January 2013 and spent the next decade on mobile and backend systems at product companies in Bangalore. Today I'm an engineering manager.</p>
-        <p class="body">Over the last year I moved into AI systems, and I learn in public. Before a part is scripted, I run the experiment behind it myself, so every "I" in a reel is something I actually did. The <a href="workshop/">workshops</a> are the hands-on version of that, for engineers making the same move.</p>
-      </div>
-      <figure class="summit"><img src="img/abhishek-summit.jpg" alt="Abhishek standing on a rock at the top of a hike, ocean and city below" width="900" height="1195" loading="lazy"><figcaption>Top of Lion's Head, Cape Town</figcaption></figure>
-    </div>
-  </section>
-
-  <footer>
-    <span class="nohype">No hype. No tool lists.</span>
-    <div class="links">
-      <a href="https://www.instagram.com/ai.transition/">Instagram</a>
-      <a href="https://www.linkedin.com/in/that-abhishek/">LinkedIn</a>
-      <a href="https://github.com/that-abhishek">GitHub</a>
-      <a href="workshop/">Workshop</a>
-    </div>
-  </footer>
-</div>
+<section class="hello" id="hello"><div role="img" class="wave" aria-label="Abhishek with a hand up to the camera just after landing, next to the laughing skydiving instructor"></div><div><h2>Say hello.</h2><p>If you’ve tried Wishful, or a reel left you with a question, send me a message.</p>
+<p class="links"><a data-track="home_linkedin" href="https://www.linkedin.com/in/that-abhishek/" rel="noopener">LinkedIn</a><a data-track="home_ig_personal" href="https://www.instagram.com/_thatabhishek/" rel="noopener">@_thatabhishek</a><a href="https://github.com/that-abhishek" rel="noopener">GitHub</a></p></div></section>
+</main>
+<script src="film/film.js?v=5"></script>
 </body>
 </html>
