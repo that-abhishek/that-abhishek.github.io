@@ -55,13 +55,14 @@ const say=[...document.querySelectorAll('#fall [data-at]')].map(e=>[e,...e.datas
 const hits=[...document.querySelectorAll('.hits li')].map((e,i)=>[e,HIT[i]]);
 function pass(p){const h=stage.clientHeight,tall=innerWidth<900&&innerWidth<h;for(const[e,m]of hits){const u=(p-m)/.036;if(Math.abs(u)>=1){show(e,0);continue}
  const y=-(u*.1+u*u*u*u*u*1.05)*h;show(e,u>0?1-ss(.42,.8,u):tall?ss(-.72,-.45,u):1);e.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${(1-u*.06).toFixed(3)})`}}
-let lp=-1,lt=0,lx=0;function draw(p){let i=0,b=N-1;while(i<b-1){const m=i+b>>1;T[m]<=p?i=m:b=m}const t=cl((p-T[i])/(T[i+1]-T[i]||1)),n=t>.5?i+1:i,w=performance.now(),dt=Math.min(.1,Math.max(.002,(w-lt)/1000));vel+=((i+t-lx)/dt-vel)*(1-Math.exp(-dt*20));lt=w;lx=i+t;if(n!==cur){dir=n>cur?1:-1;cur=n}if(src)src();
- if(p===lp&&!dirty)return;lp=p;dirty=0;
+let lp=-1,lt=0,lx=0;// past 1 the photo is coming up over the landing, which keeps moving, more and more slowly, until it is covered
+function draw(p){const end=p;if(p>.9)p=.9+.085*(1-(1-cl((p-.9)/.125))**1.7);let i=0,b=N-1;while(i<b-1){const m=i+b>>1;T[m]<=p?i=m:b=m}const t=cl((p-T[i])/(T[i+1]-T[i]||1)),n=t>.5?i+1:i,w=performance.now(),dt=Math.min(.1,Math.max(.002,(w-lt)/1000));vel+=((i+t-lx)/dt-vel)*(1-Math.exp(-dt*20));lt=w;lx=i+t;if(n!==cur){dir=n>cur?1:-1;cur=n}if(src)src();
+ if(end===lp&&!dirty)return;lp=end;dirty=0;
  if(cut=='s'){const a=below(n),c=above(n);if(a<0||c<0)paint(a<0?c:a,1);else{paint(a,1);if(c>a&&c-a<=20)paint(c,cl((i+t-a)/(c-a)))}}
  else{const a=below(n),c=above(n);const k=a<0||(c>=0&&c-n<n-a)?c:a;if(k>=0&&bm.get(k)!==on){on=bm.get(k);paint(k,1)}}
  pass(p);for(const[e,a,b,c,d]of say)show(e,Math.min(a<0?1:ss(a,b,p),1-ss(c,d,p)));
- const o=1-ss(.974,.998,p);stage.style.opacity=o;stage.style.pointerEvents=o<.6?'none':''}
-const prog=()=>{const r=sec.getBoundingClientRect();return cl(-r.top/(r.height-stage.offsetHeight))};let sp=null,tl=0,hold=-1;
+ cv.style.transform=end>1?`translateY(${(-14*((end-1)/.0625)**2).toFixed(2)}%)`:''}
+const prog=()=>{const r=sec.getBoundingClientRect();const h=stage.offsetHeight;return Math.max(0,Math.min(1.0625,-r.top/(r.height-2*h)))};let sp=null,tl=0,hold=-1;
 window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(cur);return{cut,held:bm.size,cur,exact:bm.has(cur),off:Math.min(a<0?999:cur-a,c<0?999:c-cur),vel:Math.round(vel)}};
-(function go(n){requestAnimationFrame(go);const dt=Math.min(.05,(n-tl)/1000);tl=n;if(hold>=0)return draw(hold);const p=prog();sp=sp===null||p==1||Math.abs(p-sp)>.25||Math.abs(p-sp)<.00002?p:sp+(p-sp)*(1-Math.exp(-dt*12));draw(sp)})(0)
+(function go(n){requestAnimationFrame(go);const dt=Math.min(.05,(n-tl)/1000);tl=n;if(hold>=0)return draw(hold);const p=prog();sp=sp===null||Math.abs(p-sp)>.25||Math.abs(p-sp)<.00002?p:sp+(p-sp)*(1-Math.exp(-dt*12));draw(sp)})(0)
 })()
