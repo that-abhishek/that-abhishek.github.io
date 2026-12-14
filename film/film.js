@@ -65,4 +65,39 @@ function draw(p){const end=p;if(p>.9)p=.9+.085*(1-(1-cl((p-.9)/.125))**1.7);let 
 const prog=()=>{const r=sec.getBoundingClientRect();const h=stage.offsetHeight;return Math.max(0,Math.min(1.0625,-r.top/(r.height-2*h)))};let sp=null,tl=0,hold=-1;
 window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(cur);return{cut,held:bm.size,cur,exact:bm.has(cur),off:Math.min(a<0?999:cur-a,c<0?999:c-cur),vel:Math.round(vel)}};
 (function go(n){requestAnimationFrame(go);const dt=Math.min(.05,(n-tl)/1000);tl=n;if(hold>=0)return draw(hold);const p=prog();sp=sp===null||Math.abs(p-sp)>.25||Math.abs(p-sp)<.00002?p:sp+(p-sp)*(1-Math.exp(-dt*12));draw(sp)})(0)
+// the knot at the end of the cord: a tap undoes one loop, the star can be flung, and it shies away from the mouse
+const kn=document.querySelector('.knot');if(kn&&window.IntersectionObserver){
+ const cs=kn.querySelector('.cs'),st=kn.querySelector('.star'),say=kn.querySelector('span'),calm=matchMedia('(prefers-reduced-motion:reduce)'),lim=(a,b,v)=>v<a?a:v>b?b:v;
+ // the knot is a small ball of loops that slowly turns over on itself; a tap takes one loop away
+ const A=[0,1,2,3].map(()=>({a:1,v:0,t:1}));
+ // drawn in pieces, every other piece on top, so the cord passes over and under itself
+ const M=240,K=30,Q=[];for(let i=0;i<K;i++)Q.push(['u','c','g'].map(c=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',c);return p}));cs.replaceChildren(...Q.filter((_,i)=>i%2==0).flat(),...Q.filter((_,i)=>i%2).flat());
+ // the rest of the cord, up to the ring: on a wide screen it hangs from the top of the section, so it all swings as one
+ const up=['c','g'].map(c=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',c);return p});let T=0;cs.prepend(...up);
+ let L=0,x=0,y=0,vx=0,vy=0,spin=0,vs=0,mx=1e6,my=0,drag=null,moved=0,raf=0,last=0,P=null;
+ const left=()=>A.filter(q=>q.t).length,rest=()=>L*(1-.05*A.reduce((s,q)=>s+q.a,0));
+ const show=t=>{const X=[],Y=[],D=[0];const n=A.reduce((s,q)=>s+Math.max(0,q.a),0),b=Math.min(1,n),R=(31+2.6*n)*b,o=.62+.33*lim(0,1,2-n),lean=2.2*lim(0,1,(n-1)/2),tw=calm.matches?0:Math.sin(t/1500)*.12;
+  const at=Y=>{const h=lim(0,1,(Y+T)/(y+T));return x*h**1.45-vx*.035*Math.sin(Math.PI*h)*(1-h*.3)};
+  for(let i=0;i<=M;i++){const u=i/M,s=lim(0,1,(u-.12)/.76),e=Math.sin(Math.PI*s)**.45,w=u+(.46+(s-.5)*.22-u)*b*lim(0,1,s*9)*lim(0,1,(1-s)*9);
+   let py=y*w,px=at(py);const g=2*Math.PI*n*(s-.5)+Math.PI,f=.35*lim(0,1,n-1)+s*lean+tw+vx*.0004,ax=R*e*Math.sin(g),ay=R*o*e*Math.cos(g)+R*o*.3*e;px+=ax*Math.cos(f)-ay*Math.sin(f);py+=ax*Math.sin(f)+ay*Math.cos(f);
+   X.push(px);Y.push(py);if(i)D.push(D[i-1]+Math.hypot(px-X[i-1],py-Y[i-1]))}
+  const d=(a,b)=>{let o='';for(let i=Math.max(0,a);i<=Math.min(M,b);i++)o+=(o?' ':'M')+X[i].toFixed(1)+' '+Y[i].toFixed(1);return o},m=M/K;
+  let top='';if(T>0)for(let i=0;i<=24;i++){const Y=-T*(1-i/24);top+=(i?' ':'M')+at(Y).toFixed(1)+' '+(Y+(i==24?1:0)).toFixed(1)}up.forEach(p=>p.setAttribute('d',top));
+  Q.forEach((q,i)=>{const a=i*m,b=a+m;q[0].setAttribute('d',d(a+1,b-1));q[1].setAttribute('d',d(a-1,b+1));q[2].setAttribute('d',d(a,b));q[2].style.strokeDashoffset=D[a]});for(const b of bits){b.p.setAttribute('visibility',b.l>0?'visible':'hidden');if(b.l>0){b.p.setAttribute('opacity',Math.min(1,b.l*2).toFixed(2));b.p.setAttribute('transform',`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.r.toFixed(0)}) scale(${b.k.toFixed(2)})`)}}st.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${spin.toFixed(1)})`)};
+ const fit=()=>{L=parseFloat(getComputedStyle(kn).height)-40;T=innerWidth>=900?Math.max(0,kn.offsetTop-54):0;if(!raf){y=rest();show(0)}};
+ // once it is free the star is there to be flung; three flings and the cord ties itself up again
+ const bits=[];for(let i=0;i<14;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',st.getAttribute('d'));p.setAttribute('class',i%3?'bit':'bit r');p.setAttribute('visibility','hidden');st.before(p);bits.push({p,l:0})}
+ const burst=n=>{for(const b of bits){if(n<1)break;if(b.l>0)continue;n--;const a=Math.random()*6.283,v=130+Math.random()*230;Object.assign(b,{l:1,x,y,vx:Math.cos(a)*v+vx*.25,vy:Math.sin(a)*v-120,k:.16+Math.random()*.2,r:Math.random()*90})}};
+ let flings=0,later=0;const tell=(a,b)=>{clearTimeout(later);say.textContent=a;if(b)later=setTimeout(()=>{say.textContent=b},1500)};
+ const fling=()=>{flings++;vs+=(vx<0?-1:1)*700;if(flings<3){burst(5);tell(flings==1?'again':'harder')}else{flings=0;A.forEach((q,i)=>{q.t=1;q.v=i});vy-=260;tell('oops','stuck? tap it')}};
+ const tap=()=>{const q=A.find(q=>q.t);if(!q){vx+=(x>0?-1:1)*760;vy-=160;fling();return}q.t=0;q.v-=2;vx+=(left()%2?1:-1)*220;if(left()){vs+=160;tell('a bit more')}else{flings=0;vs+=620;burst(12);tell('unstuck','now fling it')}};
+ const step=(dt,t)=>{A.forEach(q=>{q.v+=((q.t-q.a)*70-q.v*9)*dt;q.a+=q.v*dt});vs+=(-vs*1.8-(((spin+22.5)%45+45)%45-22.5)*9)*dt;spin+=vs*dt;for(const b of bits)if(b.l>0){b.l-=dt/.95;b.vy+=420*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=220*dt}if(drag)return;
+  let fx=-x*(T?21:30)-vx*(T?1.5:2)+(calm.matches?0:Math.sin(t/900)*30),fy=-(y-rest())*110-vy*7;const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)||1;if(d<95&&!calm.matches){const f=(1-d/95)*6500;fx+=(Math.abs(dx)<4?(dx<0?-1:1):dx/d)*f;fy+=dy/d*f*.3}
+  vx+=fx*dt;vy+=fy*dt;x+=vx*dt;y+=vy*dt;if(Math.abs(x)>140){x=lim(-140,140,x);vx*=-.4}if(y>L+50||y<L*.35){y=lim(L*.35,L+50,y);vy*=-.4}};
+ const go=t=>{raf=requestAnimationFrame(go);const dt=Math.min(.033,(t-last)/1000||.016);last=t;if(P){const r=kn.getBoundingClientRect();mx=P[0]-r.left-75;my=P[1]-r.top}for(let i=0;i<3;i++)step(dt/3,t);show(t)};
+ addEventListener('pointermove',e=>{if(e.pointerType=='mouse')P=[e.clientX,e.clientY];if(!drag||e.pointerId!=drag.id)return;moved+=Math.abs(e.clientX-drag.lx)+Math.abs(e.clientY-drag.ly);drag.lx=e.clientX;drag.ly=e.clientY;if(moved<8)return;const nx=lim(-140,140,e.clientX-drag.x),ny=lim(L*.35,L+50,e.clientY-drag.y),q=Math.max(.008,(e.timeStamp-drag.t)/1000);vx=vx*.5+(nx-x)/q*.5;vy=vy*.5+(ny-y)/q*.5;x=nx;y=ny;drag.t=e.timeStamp},{passive:true});
+ kn.addEventListener('pointerdown',e=>{moved=0;drag={id:e.pointerId,x:e.clientX-x,y:e.clientY-y,lx:e.clientX,ly:e.clientY,t:e.timeStamp};try{kn.setPointerCapture(e.pointerId)}catch(_){}});
+ const off=e=>{if(drag&&e.pointerId==drag.id){drag=null;vx=lim(-1500,1500,vx);vy=lim(-900,900,vy);if(e.type=='pointerup'&&moved>=8&&!left()&&(Math.abs(x)>45||Math.hypot(vx,vy)>420)){vx-=x*4;fling()}}};addEventListener('pointerup',off);addEventListener('pointercancel',off);kn.addEventListener('click',e=>{if(!e.detail||moved<8)tap()});
+ kn.disabled=false;fit();addEventListener('resize',fit);
+ new IntersectionObserver(e=>{const on=e[e.length-1].isIntersecting;if(on&&!raf){fit();last=performance.now();raf=requestAnimationFrame(go)}else if(!on&&raf){cancelAnimationFrame(raf);raf=0;drag=null}}).observe(kn)}
 })()
