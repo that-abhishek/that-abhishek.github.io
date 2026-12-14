@@ -18,10 +18,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@500;600;800&display=swap">
-<link rel="stylesheet" href="film/page.css?v=10">
+<link rel="stylesheet" href="film/page.css?v=11">
 <script>
   // Microsoft Clarity, on the live site only. ?ref=li / ?ref=ig is kept for the whole visit.
-  if(/(^|\.)thatabhishek\.com$/.test(location.hostname)){
+  // ?me=1 stops counting this device, ?me=0 counts it again.
+  var me=null;
+  try{
+    var q=new URLSearchParams(location.search),m=q.get("me");
+    if(m!==null){
+      if(m==="0") localStorage.removeItem("me"); else localStorage.setItem("me","1");
+      q.delete("me");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);
+      addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.setAttribute("role","status");d.textContent=localStorage.getItem("me")?"This device is no longer counted.":"This device is counted again.";d.style.cssText="position:fixed;z-index:99;left:16px;right:16px;bottom:24px;margin:auto;max-width:340px;padding:14px 18px;border-radius:12px;background:#fff;color:#0a2a66;font:600 17px/1.4 Poppins,system-ui,sans-serif;text-align:center";document.body.appendChild(d);setTimeout(function(){d.remove()},5000)});
+    }
+    me=localStorage.getItem("me");
+  }catch(e){}
+  if(!me&&/(^|\.)thatabhishek\.com$/.test(location.hostname)){
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -64,6 +75,6 @@
 <section class="hello" id="hello"><div role="img" class="wave" aria-label="Abhishek with a hand up to the camera just after landing, next to the laughing skydiving instructor"></div><div><h2>Say hello.</h2><p>If you’ve tried Wishful, or a reel left you with a question, send me a message.</p>
 <p class="links"><a data-track="home_linkedin" href="https://www.linkedin.com/in/that-abhishek/" rel="noopener">LinkedIn</a><a data-track="home_ig_personal" href="https://www.instagram.com/_thatabhishek/" rel="noopener">@_thatabhishek</a><a href="https://github.com/that-abhishek" rel="noopener">GitHub</a></p></div></section>
 </main>
-<script src="film/film.js?v=10"></script>
+<script src="film/film.js?v=11"></script>
 </body>
 </html>

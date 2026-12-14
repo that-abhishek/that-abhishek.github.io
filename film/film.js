@@ -88,9 +88,10 @@ const kn=document.querySelector('.knot');if(kn&&window.IntersectionObserver){
  // once it is free the star is there to be flung; three flings and the cord ties itself up again
  const bits=[];for(let i=0;i<14;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',st.getAttribute('d'));p.setAttribute('class',i%3?'bit':'bit r');p.setAttribute('visibility','hidden');st.before(p);bits.push({p,l:0})}
  const burst=n=>{for(const b of bits){if(n<1)break;if(b.l>0)continue;n--;const a=Math.random()*6.283,v=130+Math.random()*230;Object.assign(b,{l:1,x,y,vx:Math.cos(a)*v+vx*.25,vy:Math.sin(a)*v-120,k:.16+Math.random()*.2,r:Math.random()*90})}};
- let flings=0,later=0;const tell=(a,b)=>{clearTimeout(later);say.textContent=a;if(b)later=setTimeout(()=>{say.textContent=b},1500)};
- const fling=()=>{flings++;vs+=(vx<0?-1:1)*700;if(flings<3){burst(5);tell(flings==1?'again':'harder')}else{flings=0;A.forEach((q,i)=>{q.t=1;q.v=i});vy-=260;tell('oops','stuck? tap it')}};
- const tap=()=>{const q=A.find(q=>q.t);if(!q){vx+=(x>0?-1:1)*760;vy-=160;fling();return}q.t=0;q.v-=2;vx+=(left()%2?1:-1)*220;if(left()){vs+=160;tell('a bit more')}else{flings=0;vs+=620;burst(12);tell('unstuck','now fling it')}};
+ // counted once a visit each: freed the knot, flung the star
+ const seen={},count=n=>{if(!seen[n]&&window.clarity){seen[n]=1;clarity('event',n)}};let flings=0,later=0;const tell=(a,b)=>{clearTimeout(later);say.textContent=a;if(b)later=setTimeout(()=>{say.textContent=b},1500)};
+ const fling=()=>{flings++;count('rope_flung');vs+=(vx<0?-1:1)*700;if(flings<3){burst(5);tell(flings==1?'again':'harder')}else{flings=0;A.forEach((q,i)=>{q.t=1;q.v=i});vy-=260;tell('oops','stuck? tap it')}};
+ const tap=()=>{const q=A.find(q=>q.t);if(!q){vx+=(x>0?-1:1)*760;vy-=160;fling();return}q.t=0;q.v-=2;vx+=(left()%2?1:-1)*220;if(left()){vs+=160;tell('a bit more')}else{flings=0;vs+=620;burst(12);count('rope_untangled');tell('unstuck','now fling it')}};
  const step=(dt,t)=>{A.forEach(q=>{q.v+=((q.t-q.a)*70-q.v*9)*dt;q.a+=q.v*dt});vs+=(-vs*1.8-(((spin+22.5)%45+45)%45-22.5)*9)*dt;spin+=vs*dt;for(const b of bits)if(b.l>0){b.l-=dt/.95;b.vy+=420*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=220*dt}if(drag)return;
   let fx=-x*(T?21:30)-vx*(T?1.5:2)+(calm.matches?0:Math.sin(t/900)*30),fy=-(y-rest())*110-vy*7;const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)||1;if(d<95&&!calm.matches){const f=(1-d/95)*6500;fx+=(Math.abs(dx)<4?(dx<0?-1:1):dx/d)*f;fy+=dy/d*f*.3}
   vx+=fx*dt;vy+=fy*dt;x+=vx*dt;y+=vy*dt;if(Math.abs(x)>140){x=lim(-140,140,x);vx*=-.4}if(y>L+50||y<L*.35){y=lim(L*.35,L+50,y);vy*=-.4}};
