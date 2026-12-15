@@ -10,12 +10,14 @@ const ORD=[0,4,1,2,3,8,5,6,7,12,9,10,11];let bm=new Map,run=0,W=0,HH=0,cur=0,dir
 const keep=(i,b,me)=>{if(me!==run)return b.close();const o=bm.get(i);if(o)o.close();bm.set(i,b);dirty=1};
 const after=()=>{for(const n of['summit','hello'])new Image().src='img/'+n+'.jpg'};
 
+// The film's files come from jsDelivr, a mirror of this site's GitHub repo pinned to one commit: from India it is several times faster than GitHub Pages. If it fails, the same files come from here.
+const CDN='https://cdn.jsdelivr.net/gh/that-abhishek/that-abhishek.github.io@28afbd36688737aeb7d2638c1d0f0a7420e5efc9/',get=async p=>{if(location.protocol!='file:')try{const r=await fetch(CDN+p);if(r.ok)return r}catch(e){}return fetch(p)};
 // The film as video, unpacked by the phone's own video chip. A key frame every 13; of the 12 after it, only every fourth is needed by the others, so the rest can be skipped.
 async function video(me){
  if(!window.VideoDecoder||location.protocol=='file:')throw 0;
- const m=await(await fetch('film/v4/'+cut+'.json')).json(),cfg={codec:m.codec,codedWidth:m.w,codedHeight:m.h,optimizeForLatency:true};
+ const m=await(await get('film/v4/'+cut+'.json')).json(),cfg={codec:m.codec,codedWidth:m.w,codedHeight:m.h,optimizeForLatency:true};
  if(!(await VideoDecoder.isConfigSupported(cfg)).supported)throw 0;
- const r=await fetch('film/v4/'+cut+'.bin');if(!r.ok)throw 0;
+ const r=await get('film/v4/'+cut+'.bin');if(!r.ok)throw 0;
  const buf=new Uint8Array(m.off.reduce((a,o,i)=>Math.max(a,o+m.len[i]),0));let got=0,dead=0,fails=0;
  const left=new Map,lev=new Map;let dec,seen=0;// left: group -> what is still to come. lev: group -> how finely it is unpacked (1 = every frame)
  const open=()=>{dec=new VideoDecoder({output:f=>{const i=f.timestamp,q=Math.floor(i/G),L=left.get(q);seen=performance.now();const fin=()=>{f.close();if(L&&!--L.n){left.delete(q);lev.set(q,L.st)}};
@@ -38,7 +40,7 @@ async function video(me){
 
 // For browsers without that: every fifth frame as a picture, blended together.
 function stills(me){cut='s';const S=5,file=[];let busy=0;const web=location.protocol!='file:',at=i=>'film/v3/s/'+String(i).padStart(4,'0')+'.webp';
- const get=async i=>{if(file[i]||me!==run)return;file[i]=1;try{if(web){const r=await fetch(at(i));if(!r.ok)throw 0;file[i]=await r.blob()}else{const b=new Image;b.src=at(i);await b.decode();file[i]=b}}catch(e){file[i]=0}};
+ const get=async i=>{if(file[i]||me!==run)return;file[i]=1;try{if(web){const r=await get(at(i));if(!r.ok)throw 0;file[i]=await r.blob()}else{const b=new Image;b.src=at(i);await b.decode();file[i]=b}}catch(e){file[i]=0}};
  (async()=>{for(const s of[80,20,5,5,5]){const o=[];for(let i=0;i<N;i+=s)o.push(i);let k=0;await Promise.all([...Array(6)].map(async()=>{while(k<o.length)await get(o[k++])}));if(s==80)after()}window.__all=1})();
  src=()=>{const c=Math.round(cur/S)*S;for(const[k,b]of bm){const a=(k-c)*dir;if(a>90||a<-45){b.close();bm.delete(k)}}
   for(let d=0;d<=75;d+=S)for(const i of d&&d<=30?[c+d*dir,c-d*dir]:[c+d*dir]){if(busy>=3)return;const f=file[i];if(i<0||i>=N||!f||f===1||f.w||bm.has(i))continue;f.w=1;busy++;createImageBitmap(f).then(b=>keep(i,b,me)).catch(()=>{}).finally(()=>{f.w=0;busy--})}}}
