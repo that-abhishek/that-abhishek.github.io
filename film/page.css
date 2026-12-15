@@ -86,15 +86,3 @@ html:not(.live) .hits{display:grid;grid-template-columns:repeat(auto-fit,minmax(
 #apps .print{margin:0;padding:5px 5px 9px}#apps .print p{font-size:17px;padding:7px 1px 0}#apps .print b{font-size:14px}
 @media(min-width:640px){#apps .jobs{grid-template-columns:repeat(6,1fr);gap:clamp(10px,3.4vw,60px)}#apps .print p{font-size:clamp(16px,1.3vw,20px)}#apps .print b{font-size:clamp(13px,1.1vw,17px)}}
 @media(min-width:900px){#apps .jobs{margin-top:6svh}}
-
-/* the way in: an instruction in the name's own type, under the name, shown at once; gone at the first scroll */
-.name{bottom:calc(max(28px,env(safe-area-inset-bottom)) + 100lvh - 100svh)}
-.name p.cue{display:flex;align-items:center;gap:8px;margin-top:14px;font:700 15px/1 var(--head);text-transform:uppercase;letter-spacing:.08em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);animation:cueIn .4s ease .3s both;transition:opacity .2s}
-.name p.cue svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
-.name .cue .arr{width:9px;height:16px;margin:0 0 0 2px;vertical-align:0;animation:nod4 2.6s ease-in-out infinite}
-.name .cue .fing,.name .cue .ph{display:none}
-@media(pointer:coarse){.name .cue .pc,.name .cue .arr{display:none}.name .cue .ph{display:inline}.name .cue .fing{display:block;width:22px;height:22px;animation:swipe 1.4s ease-in-out infinite}}
-.went .name p.cue{opacity:0;animation:none}
-@keyframes cueIn{from{opacity:0}}
-@keyframes nod4{0%,70%,100%{transform:none}85%{transform:translateY(4px)}}
-@keyframes swipe{0%,100%{transform:translateY(6px);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
