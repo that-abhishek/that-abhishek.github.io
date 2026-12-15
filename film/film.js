@@ -67,6 +67,24 @@ function draw(p){const end=p;if(p>.9)p=.9+.085*(1-(1-cl((p-.9)/.125))**1.7);let 
 const prog=()=>{const r=sec.getBoundingClientRect();const h=stage.offsetHeight;return Math.max(0,Math.min(1.0625,-r.top/(r.height-2*h)))};let sp=null,tl=0,hold=-1;
 window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(cur);return{cut,held:bm.size,cur,exact:bm.has(cur),off:Math.min(a<0?999:cur-a,c<0?999:c-cur),vel:Math.round(vel)}};
 (function go(n){requestAnimationFrame(go);const dt=Math.min(.05,(n-tl)/1000);tl=n;if(hold>=0)return draw(hold);const p=prog();sp=sp===null||Math.abs(p-sp)>.25||Math.abs(p-sp)<.00002?p:sp+(p-sp)*(1-Math.exp(-dt*12));draw(sp)})(0)
+// The fall plays by itself at one steady pace, about 40 seconds for the whole fall.
+// A scroll or swipe takes over at once. After 4 quiet seconds it carries on, but only if the visitor last went down; a second take-over ends it. It ends where the fall ends.
+// Only on a moving page: with reduced motion this file does nothing at all.
+{const DUR=40,end=()=>sec.offsetTop+sec.offsetHeight-2*stage.offsetHeight;let quiet=0,done=0,y=-1,lt=0,ready=0,took=0,from=0,running=0,mine=0;
+ const tell=n=>{if(window.clarity)clarity('event',n)};
+ const hand=()=>{if(!mine){mine=1;tell('visitor_scroll')}if(done)return;if(running&&performance.now()>=quiet){if(++took>=2){done=1;return}from=y>=0?y:scrollY}quiet=performance.now()+4000;y=-1};
+ // only scrolling takes over: a wheel, a swipe or a scrolling key. Taps and clicks do not.
+ const keys=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '];addEventListener('wheel',hand,{passive:true});addEventListener('touchmove',hand,{passive:true});addEventListener('keydown',e=>{if(keys.includes(e.key))hand()});
+ document.querySelector('.skip')?.addEventListener('click',()=>{done=1});
+ const start=()=>{if(scrollY>=end()-2)return;(function w(){if(done)return;if(!bm.has(0)||!on)return setTimeout(w,150);ready=performance.now()+1500;requestAnimationFrame(tick)})()};
+ function tick(t){if(done)return;requestAnimationFrame(tick);const dt=Math.min(.05,(t-lt)/1000);lt=t;if(t<ready||document.hidden)return;
+  if(t<quiet)return;if(took&&y<0&&scrollY<from-2){done=1;return}// they went back up: leave them there
+  if(!running){running=1;if(!took)tell('autoplay_start')}
+  const e=end();if(y<0)y=scrollY;if(y>=e-1){done=1;H.classList.add('more');addEventListener('scroll',function off(){if(scrollY>e+8||scrollY<e-200){H.classList.remove('more');removeEventListener('scroll',off)}},{passive:true});return}
+  // never run ahead of the frames that have arrived
+  const f=__film();if(!f.exact&&f.off>1)return;
+  y=Math.min(e,y+(e-sec.offsetTop)/DUR*dt);scrollTo({top:Math.round(y),behavior:'instant'})}
+ if(document.hidden)addEventListener('visibilitychange',function v(){if(!document.hidden){removeEventListener('visibilitychange',v);start()}});else start()}
 // the knot at the end of the cord: a tap undoes one loop, the star can be flung, and it shies away from the mouse
 const kn=document.querySelector('.knot');if(kn&&window.IntersectionObserver){
  const cs=kn.querySelector('.cs'),st=kn.querySelector('.star'),say=kn.querySelector('span'),calm=matchMedia('(prefers-reduced-motion:reduce)'),lim=(a,b,v)=>v<a?a:v>b?b:v;

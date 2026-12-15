@@ -86,3 +86,14 @@ html:not(.live) .hits{display:grid;grid-template-columns:repeat(auto-fit,minmax(
 #apps .print{margin:0;padding:5px 5px 9px}#apps .print p{font-size:17px;padding:7px 1px 0}#apps .print b{font-size:14px}
 @media(min-width:640px){#apps .jobs{grid-template-columns:repeat(6,1fr);gap:clamp(10px,3.4vw,60px)}#apps .print p{font-size:clamp(16px,1.3vw,20px)}#apps .print b{font-size:clamp(13px,1.1vw,17px)}}
 @media(min-width:900px){#apps .jobs{margin-top:6svh}}
+
+/* at the end of the fall, once it has played by itself: ask for the next swipe */
+body>p.more{position:fixed;left:0;right:0;bottom:calc(max(28px,env(safe-area-inset-bottom)) + 100lvh - 100svh);display:flex;justify-content:center;align-items:center;gap:10px;margin:0;font:800 20px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;color:#ff4f45;text-shadow:0 0 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none;z-index:50}
+html.more body>p.more{opacity:1;visibility:visible;transition:opacity .4s}
+body>p.more svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+body>p.more .arr{width:12px;height:21px;animation:nod4 2.6s ease-in-out infinite}
+body>p.more .fing,body>p.more .ph{display:none}
+@media(pointer:coarse){body>p.more .pc,body>p.more .arr{display:none}body>p.more .ph{display:inline}body>p.more .fing{display:block;width:28px;height:28px;animation:swipe 1.4s ease-in-out infinite}}
+@keyframes nod4{0%,70%,100%{transform:none}85%{transform:translateY(4px)}}
+@keyframes swipe{0%,100%{transform:translateY(6px);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+html:not(.more) body>p.more *{animation:none}
