@@ -76,7 +76,7 @@ window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(
  // only scrolling takes over: a wheel, a swipe or a scrolling key. Taps and clicks do not.
  const keys=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '];addEventListener('wheel',hand,{passive:true});addEventListener('touchmove',hand,{passive:true});addEventListener('keydown',e=>{if(keys.includes(e.key))hand()});
  document.querySelector('.skip')?.addEventListener('click',()=>{done=1});
- const start=()=>{if(scrollY>=end()-2)return;(function w(){if(done)return;if(!bm.has(0)||!on)return setTimeout(w,150);ready=performance.now()+1500;requestAnimationFrame(tick)})()};
+ const start=()=>{if(scrollY>=end()-2)return;(function w(){if(done)return;if(!bm.has(0)||!on)return setTimeout(w,150);ready=performance.now()+500;requestAnimationFrame(tick)})()};
  function tick(t){if(done)return;requestAnimationFrame(tick);const dt=Math.min(.05,(t-lt)/1000);lt=t;if(t<ready||document.hidden)return;
   if(t<quiet)return;if(took&&y<0&&scrollY<from-2){done=1;return}// they went back up: leave them there
   if(!running){running=1;if(!took)tell('autoplay_start')}
