@@ -12,18 +12,21 @@ const after=()=>{for(const n of['summit','hello'])new Image().src='img/'+n+'.jpg
 
 // The film's files come from jsDelivr, a mirror of this site's GitHub repo pinned to one commit: from India it is several times faster than GitHub Pages. If it fails, the same files come from here.
 const CDN='https://cdn.jsdelivr.net/gh/that-abhishek/that-abhishek.github.io@28afbd36688737aeb7d2638c1d0f0a7420e5efc9/',get=async p=>{if(location.protocol!='file:')try{const r=await fetch(CDN+p);if(r.ok)return r}catch(e){}return fetch(p)};
+// a thin red bar at the top until the fall starts: it fills as the opening frames arrive and finishes when the picture moves. The file sends a rough pass of the whole fall first, so the second frame is already megabytes in. It only shows if that takes longer than a quarter second, so a cached film does not flash it.
+const fb={got:0,need:0};// how much of the film has arrived, and how much the opening needs: for the bar and for when the fall may start
+const loadbar=(()=>{let e,t0=performance.now();return p=>{if(!e){if(p>=1||performance.now()-t0<250)return;e=document.createElement('div');e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;top:0;left:0;width:100%;height:3px;background:#ff4f45;box-shadow:0 0 6px rgba(255,79,69,.6);transform-origin:0 0;transform:scaleX(0);transition:transform .25s linear,opacity .5s .35s;z-index:60;pointer-events:none';document.body.appendChild(e)}e.style.transform='scaleX('+Math.min(1,p)+')';if(p>=1)e.style.opacity='0'}})();
 // The film as video, unpacked by the phone's own video chip. A key frame every 13; of the 12 after it, only every fourth is needed by the others, so the rest can be skipped.
 async function video(me){
  if(!window.VideoDecoder||location.protocol=='file:')throw 0;
  const m=await(await get('film/v4/'+cut+'.json')).json(),cfg={codec:m.codec,codedWidth:m.w,codedHeight:m.h,optimizeForLatency:true};
  if(!(await VideoDecoder.isConfigSupported(cfg)).supported)throw 0;
  const r=await get('film/v4/'+cut+'.bin');if(!r.ok)throw 0;
- const buf=new Uint8Array(m.off.reduce((a,o,i)=>Math.max(a,o+m.len[i]),0));let got=0,dead=0,fails=0;
+ const buf=new Uint8Array(m.off.reduce((a,o,i)=>Math.max(a,o+m.len[i]),0));fb.got=0;fb.need=m.off.slice(0,11).reduce((a,o,i)=>Math.max(a,o+m.len[i]),0);let got=0,dead=0,fails=0;
  const left=new Map,lev=new Map;let dec,seen=0;// left: group -> what is still to come. lev: group -> how finely it is unpacked (1 = every frame)
  const open=()=>{dec=new VideoDecoder({output:f=>{const i=f.timestamp,q=Math.floor(i/G),L=left.get(q);seen=performance.now();const fin=()=>{f.close();if(L&&!--L.n){left.delete(q);lev.set(q,L.st)}};
   // copying a frame out costs more than unpacking it, so only the ones that will be seen
   if(!L||i%G%L.st||(q-cur/G)*dir<-2.5||(q-cur/G)*dir>12)return fin();createImageBitmap(f).then(b=>keep(i,b,me)).catch(()=>{}).finally(fin)},error:()=>{left.clear();if(++fails<4)open();else{dead=1;if(me===run){src=null;stills(me)}}}});dec.configure(cfg)};open();
- (async()=>{const rd=r.body.getReader();let once=0;for(;;){const{done,value}=await rd.read();if(done)break;if(me!==run){rd.cancel();dec.state!='closed'&&dec.close();return}buf.set(value,got);got+=value.length;if(!once&&got>1.2e6){once=1;after()}}if(!once)after();window.__all=1})().catch(()=>{if(me===run){dead=1;src=null;stills(me)}});
+ (async()=>{const rd=r.body.getReader();let once=0;for(;;){const{done,value}=await rd.read();if(done)break;if(me!==run){rd.cancel();dec.state!='closed'&&dec.close();return}buf.set(value,got);got+=value.length;fb.got=got;loadbar(Math.min(.95,got/fb.need*.95));if(!once&&got>1.2e6){once=1;after()}}if(!once)after();fb.got=fb.need;window.__all=1})().catch(()=>{loadbar(1);if(me===run){dead=1;src=null;stills(me)}});
  const has=i=>got>=m.off[i]+m.len[i],chunk=i=>dec.decode(new EncodedVideoChunk({type:i%G?'delta':'key',timestamp:i,data:buf.subarray(m.off[i],m.off[i]+m.len[i])}));
  return()=>{if(dead||me!==run)return;const now=performance.now(),q=Math.floor(cur/G),last=Math.floor((N-1)/G),v=Math.abs(vel);
   // the faster the scroll, the further ahead it looks and the fewer in-between frames it unpacks
@@ -72,17 +75,17 @@ window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(
 // Only on a moving page: with reduced motion this file does nothing at all.
 {const DUR=40,end=()=>sec.offsetTop+sec.offsetHeight-2*stage.offsetHeight;let quiet=0,done=0,y=-1,lt=0,ready=0,took=0,from=0,running=0,mine=0;
  const tell=n=>{if(window.clarity)clarity('event',n)};
- const hand=()=>{if(!mine){mine=1;tell('visitor_scroll')}if(done)return;if(running&&performance.now()>=quiet){if(++took>=2){done=1;return}from=y>=0?y:scrollY}quiet=performance.now()+4000;y=-1};
+ const hand=()=>{if(!mine){mine=1;tell('visitor_scroll')}if(on)loadbar(1);if(done)return;if(running&&performance.now()>=quiet){if(++took>=2){done=1;return}from=y>=0?y:scrollY}quiet=performance.now()+4000;y=-1};
  // only scrolling takes over: a wheel, a swipe or a scrolling key. Taps and clicks do not.
  const keys=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '];addEventListener('wheel',hand,{passive:true});addEventListener('touchmove',hand,{passive:true});addEventListener('keydown',e=>{if(keys.includes(e.key))hand()});
- document.querySelector('.skip')?.addEventListener('click',()=>{done=1});
- const start=()=>{if(scrollY>=end()-2)return;(function w(){if(done)return;if(!bm.has(0)||!on)return setTimeout(w,150);ready=performance.now()+500;requestAnimationFrame(tick)})()};
+ document.querySelector('.skip')?.addEventListener('click',()=>{done=1;loadbar(1)});
+ const start=()=>{if(scrollY>=end()-2)return loadbar(1);(function w(){if(done)return;if(!bm.has(0)||!on)return setTimeout(w,150);ready=0;requestAnimationFrame(tick)})()};
  function tick(t){if(done)return;requestAnimationFrame(tick);const dt=Math.min(.05,(t-lt)/1000);lt=t;if(t<ready||document.hidden)return;
   if(t<quiet)return;if(took&&y<0&&scrollY<from-2){done=1;return}// they went back up: leave them there
   if(!running){running=1;if(!took)tell('autoplay_start')}
   const e=end();if(y<0)y=scrollY;if(y>=e-1){done=1;H.classList.add('more');addEventListener('scroll',function off(){if(scrollY>e+8||scrollY<e-200){H.classList.remove('more');removeEventListener('scroll',off)}},{passive:true});return}
   // never run ahead of the frames that have arrived
-  const f=__film();if(!f.exact&&f.off>1)return;
+  const f=__film();if(!f.exact&&f.off>1)return;if(f.cur>2)loadbar(1);// the picture is moving: the bar is done
   y=Math.min(e,y+(e-sec.offsetTop)/DUR*dt);scrollTo({top:Math.round(y),behavior:'instant'})}
  if(document.hidden)addEventListener('visibilitychange',function v(){if(!document.hidden){removeEventListener('visibilitychange',v);start()}});else start()}
 // the knot at the end of the cord: a tap undoes one loop, the star can be flung, and it shies away from the mouse
