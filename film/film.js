@@ -6,7 +6,7 @@ F=[.508,.506,.503,.501,.498,.495,.492,.489,.486,.483,.48,.477,.474,.471,.469,.46
 // Two cuts of the same film: m is a tall one that follows him, d is the wide one.
 const tallish=()=>stage.clientWidth/stage.clientHeight<.56;let cut=tallish()?'m':'d';
 // the order the frames of one group have to be unpacked in
-const ORD=[0,4,1,2,3,8,5,6,7,12,9,10,11];let bm=new Map,run=0,W=0,HH=0,cur=0,dir=1,vel=0,dirty=1,src=null,on=null;// on: the picture now on screen
+const ORD=[0,4,1,2,3,8,5,6,7,12,9,10,11];let r10=0,bm=new Map,run=0,W=0,HH=0,cur=0,dir=1,vel=0,dirty=1,src=null,on=null;// on: the picture now on screen
 const keep=(i,b,me)=>{if(me!==run)return b.close();const o=bm.get(i);if(o)o.close();bm.set(i,b);dirty=1};
 const after=()=>{for(const n of['summit','hello'])new Image().src='img/'+n+'.jpg'};
 
@@ -21,7 +21,7 @@ async function video(me){
  const open=()=>{dec=new VideoDecoder({output:f=>{const i=f.timestamp,q=Math.floor(i/G),L=left.get(q);seen=performance.now();const fin=()=>{f.close();if(L&&!--L.n){left.delete(q);lev.set(q,L.st)}};
   // copying a frame out costs more than unpacking it, so only the ones that will be seen
   if(!L||i%G%L.st||(q-cur/G)*dir<-2.5||(q-cur/G)*dir>12)return fin();createImageBitmap(f).then(b=>keep(i,b,me)).catch(()=>{}).finally(fin)},error:()=>{left.clear();if(++fails<4)open();else{dead=1;if(me===run){src=null;stills(me)}}}});dec.configure(cfg)};open();
- (async()=>{const rd=r.body.getReader();let once=0;for(;;){const{done,value}=await rd.read();if(done)break;if(me!==run){rd.cancel();dec.state!='closed'&&dec.close();return}buf.set(value,got);got+=value.length;if(!once&&got>1.2e6){once=1;after()}}if(!once)after();window.__all=1})().catch(()=>{if(me===run){dead=1;src=null;stills(me)}});
+ (async()=>{const rd=r.body.getReader();let once=0;for(;;){const{done,value}=await rd.read();if(done)break;if(me!==run){rd.cancel();dec.state!='closed'&&dec.close();return}buf.set(value,got);got+=value.length;if(!r10&&got>=m.off[12]+m.len[12])r10=1;if(!once&&got>1.2e6){once=1;after()}}if(!once)after();window.__all=1})().catch(()=>{if(me===run){dead=1;src=null;stills(me)}});
  const has=i=>got>=m.off[i]+m.len[i],chunk=i=>dec.decode(new EncodedVideoChunk({type:i%G?'delta':'key',timestamp:i,data:buf.subarray(m.off[i],m.off[i]+m.len[i])}));
  return()=>{if(dead||me!==run)return;const now=performance.now(),q=Math.floor(cur/G),last=Math.floor((N-1)/G),v=Math.abs(vel);
   // the faster the scroll, the further ahead it looks and the fewer in-between frames it unpacks
@@ -38,7 +38,7 @@ async function video(me){
 
 // For browsers without that: every fifth frame as a picture, blended together.
 function stills(me){cut='s';const S=5,file=[];let busy=0;const web=location.protocol!='file:',at=i=>'film/v3/s/'+String(i).padStart(4,'0')+'.webp';
- const get=async i=>{if(file[i]||me!==run)return;file[i]=1;try{if(web){const r=await fetch(at(i));if(!r.ok)throw 0;file[i]=await r.blob()}else{const b=new Image;b.src=at(i);await b.decode();file[i]=b}}catch(e){file[i]=0}};
+ const get=async i=>{if(file[i]||me!==run)return;file[i]=1;try{if(web){const r=await fetch(at(i));if(!r.ok)throw 0;file[i]=await r.blob()}else{const b=new Image;b.src=at(i);await b.decode();file[i]=b};if(i==10)r10=1}catch(e){file[i]=0}};
  (async()=>{for(const s of[80,20,5,5,5]){const o=[];for(let i=0;i<N;i+=s)o.push(i);let k=0;await Promise.all([...Array(6)].map(async()=>{while(k<o.length)await get(o[k++])}));if(s==80)after()}window.__all=1})();
  src=()=>{const c=Math.round(cur/S)*S;for(const[k,b]of bm){const a=(k-c)*dir;if(a>90||a<-45){b.close();bm.delete(k)}}
   for(let d=0;d<=75;d+=S)for(const i of d&&d<=30?[c+d*dir,c-d*dir]:[c+d*dir]){if(busy>=3)return;const f=file[i];if(i<0||i>=N||!f||f===1||f.w||bm.has(i))continue;f.w=1;busy++;createImageBitmap(f).then(b=>keep(i,b,me)).catch(()=>{}).finally(()=>{f.w=0;busy--})}}}
@@ -69,7 +69,7 @@ window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(
 const play=()=>{if(scrollY>2||location.hash)return;const t0=performance.now();let stop=0;
  for(const e of['touchstart','wheel','keydown','pointerdown'])addEventListener(e,()=>{stop=1},{once:true,passive:true});
  (function f(t){if(stop){lq=0;return}const u=Math.min(1,(t-t0)/1100);lq=T[10]*Math.sin(Math.PI*u)**2;if(u<1)requestAnimationFrame(f);else lq=0})(t0)};
-const later=()=>setTimeout(play,600);if(document.hidden)addEventListener('visibilitychange',function v(){if(!document.hidden){removeEventListener('visibilitychange',v);later()}});else later();
+const t00=performance.now(),later=()=>{(function w(){if(scrollY>2)return;if(r10&&bm.has(0)&&on)return setTimeout(play,Math.max(400,600-(performance.now()-t00)));if(performance.now()-t00<15000)setTimeout(w,100)})()};if(document.hidden)addEventListener('visibilitychange',function v(){if(!document.hidden){removeEventListener('visibilitychange',v);later()}});else later();
 // the hint goes at the first real scroll and stays gone
 addEventListener('scroll',function off(){if(scrollY>8){H.classList.add('went');removeEventListener('scroll',off)}},{passive:true})
 // the knot at the end of the cord: a tap undoes one loop, the star can be flung, and it shies away from the mouse
