@@ -60,11 +60,18 @@ function draw(p){const end=p;if(p>.9)p=.9+.085*(1-(1-cl((p-.9)/.125))**1.7);let 
  if(end===lp&&!dirty)return;lp=end;dirty=0;
  if(cut=='s'){const a=below(n),c=above(n);if(a<0||c<0)paint(a<0?c:a,1);else{paint(a,1);if(c>a&&c-a<=20)paint(c,cl((i+t-a)/(c-a)))}}
  else{const a=below(n),c=above(n);const k=a<0||(c>=0&&c-n<n-a)?c:a;if(k>=0&&bm.get(k)!==on){on=bm.get(k);paint(k,1)}}
- pass(p);for(const[e,a,b,c,d]of say)show(e,Math.min(a<0?1:ss(a,b,p),1-ss(c,d,p)));
+ pass(p);const sp2=lq?Math.min(p,rp):p;for(const[e,a,b,c,d]of say)show(e,Math.min(a<0?1:ss(a,b,sp2),1-ss(c,d,sp2)));
  cv.style.transform=end>1?`translateY(${(-14*((end-1)/.0625)**2).toFixed(2)}%)`:''}
-const prog=()=>{const r=sec.getBoundingClientRect();const h=stage.offsetHeight;return Math.max(0,Math.min(1.0625,-r.top/(r.height-2*h)))};let sp=null,tl=0,hold=-1;
+const prog=()=>{const r=sec.getBoundingClientRect();const h=stage.offsetHeight;return Math.max(0,Math.min(1.0625,-r.top/(r.height-2*h)))};let sp=null,tl=0,hold=-1,lq=0,rp=0;
 window.__draw=p=>{hold=p;dirty=1};window.__film=()=>{const a=below(cur),c=above(cur);return{cut,held:bm.size,cur,exact:bm.has(cur),off:Math.min(a<0?999:cur-a,c<0?999:c-cur),vel:Math.round(vel)}};
-(function go(n){requestAnimationFrame(go);const dt=Math.min(.05,(n-tl)/1000);tl=n;if(hold>=0)return draw(hold);const p=prog();sp=sp===null||Math.abs(p-sp)>.25||Math.abs(p-sp)<.00002?p:sp+(p-sp)*(1-Math.exp(-dt*12));draw(sp)})(0)
+(function go(n){requestAnimationFrame(go);const dt=Math.min(.05,(n-tl)/1000);tl=n;if(hold>=0){rp=hold;return draw(hold)}const p=prog();sp=sp===null||Math.abs(p-sp)>.25||Math.abs(p-sp)<.00002?p:sp+(p-sp)*(1-Math.exp(-dt*12));rp=sp;draw(Math.max(sp,lq))})(0)
+// once, just after load: the fall starts by itself for a moment and comes back, to show that scrolling plays it. The words do not move.
+const play=()=>{if(scrollY>2||location.hash)return;const t0=performance.now();let stop=0;
+ for(const e of['touchstart','wheel','keydown','pointerdown'])addEventListener(e,()=>{stop=1},{once:true,passive:true});
+ (function f(t){if(stop){lq=0;return}const u=Math.min(1,(t-t0)/1100);lq=T[10]*Math.sin(Math.PI*u)**2;if(u<1)requestAnimationFrame(f);else lq=0})(t0)};
+const later=()=>setTimeout(play,600);if(document.hidden)addEventListener('visibilitychange',function v(){if(!document.hidden){removeEventListener('visibilitychange',v);later()}});else later();
+// the hint goes at the first real scroll and stays gone
+addEventListener('scroll',function off(){if(scrollY>8){H.classList.add('went');removeEventListener('scroll',off)}},{passive:true})
 // the knot at the end of the cord: a tap undoes one loop, the star can be flung, and it shies away from the mouse
 const kn=document.querySelector('.knot');if(kn&&window.IntersectionObserver){
  const cs=kn.querySelector('.cs'),st=kn.querySelector('.star'),say=kn.querySelector('span'),calm=matchMedia('(prefers-reduced-motion:reduce)'),lim=(a,b,v)=>v<a?a:v>b?b:v;
